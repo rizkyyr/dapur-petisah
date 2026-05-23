@@ -6,6 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let products = []; // Loaded dynamically from API
   let currentCategory = "all";
   let searchQuery = "";
+  
+  // Track selected unit per product card ("kg" or "g"). Defaults to "kg".
+  const activeCardUnits = {};
 
   // --- Default Fallback Products (for offline / direct file preview) ---
   const fallbackProducts = [
@@ -13,11 +16,14 @@ document.addEventListener("DOMContentLoaded", () => {
       id: "cabai-merah",
       name: "Cabai Merah Keriting",
       category: "cabai",
-      description: "Cabai merah keriting segar pilihan, langsung dari Karo. Pedas mantap.",
+      description: "Cabai merah keriting segar pilihan, langsung dari petani Karo. Pedas mantap.",
       unit: "1 kg",
       priceToday: 48000,
       priceYesterday: 42000,
-      icon: "🌶️"
+      icon: "🌶️",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "cabai-rawit",
@@ -27,7 +33,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 62000,
       priceYesterday: 65000,
-      icon: "🔥"
+      icon: "🔥",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "cabai-hijau",
@@ -37,7 +46,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 32000,
       priceYesterday: 32000,
-      icon: "🌱"
+      icon: "🌱",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "tomat",
@@ -47,7 +59,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 14000,
       priceYesterday: 16000,
-      icon: "🍅"
+      icon: "🍅",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "bawang-putih",
@@ -57,7 +72,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 38000,
       priceYesterday: 38000,
-      icon: "🧄"
+      icon: "🧄",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "bawang-merah",
@@ -67,7 +85,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 40000,
       priceYesterday: 45000,
-      icon: "🧅"
+      icon: "🧅",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "gula-merah",
@@ -77,7 +98,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 24000,
       priceYesterday: 22000,
-      icon: "🍯"
+      icon: "🍯",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "teri-medan",
@@ -87,7 +111,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 135000,
       priceYesterday: 140000,
-      icon: "🐟"
+      icon: "🐟",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "teri-belah",
@@ -97,7 +124,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 88000,
       priceYesterday: 85000,
-      icon: "🍤"
+      icon: "🍤",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     },
     {
       id: "ikan-asin",
@@ -107,7 +137,10 @@ document.addEventListener("DOMContentLoaded", () => {
       unit: "1 kg",
       priceToday: 55000,
       priceYesterday: 55000,
-      icon: "🎏"
+      icon: "🎏",
+      imageType: "icon",
+      imageUrl: "",
+      active: true
     }
   ];
 
@@ -202,9 +235,9 @@ document.addEventListener("DOMContentLoaded", () => {
         trendText = `${trendIcon} Stabil`;
       }
 
-      // Check if product is already in cart to display its quantity
-      const cartItem = cart.find(item => item.id === product.id);
-      const qtyInCart = cartItem ? cartItem.quantity : 1;
+      // Check current active unit mode for this product
+      const activeUnit = activeCardUnits[product.id] || "kg";
+      const initialQty = activeUnit === "kg" ? 1 : 100;
 
       // Determine product photo vs emoji icon
       const visualElement = product.imageType === "photo" && product.imageUrl
@@ -243,15 +276,24 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
           </div>
           
-          <div class="product-actions">
-            <div class="qty-selector">
-              <button class="qty-btn dec-btn" data-id="${product.id}" aria-label="Kurangi jumlah">-</button>
-              <div class="qty-val" id="qty-${product.id}">${qtyInCart}</div>
-              <button class="qty-btn inc-btn" data-id="${product.id}" aria-label="Tambah jumlah">+</button>
+          <div class="product-actions-wrapper">
+            <!-- Unit toggle: Kg vs Gram -->
+            <div class="unit-toggle-container">
+              <button class="unit-toggle-btn ${activeUnit === 'kg' ? 'active' : ''}" data-unit="kg" data-id="${product.id}">Kg</button>
+              <button class="unit-toggle-btn ${activeUnit === 'g' ? 'active' : ''}" data-unit="g" data-id="${product.id}">Gram</button>
             </div>
-            <button class="btn btn-primary add-cart-btn" data-id="${product.id}">
-              <i class="fa-solid fa-cart-plus"></i> Tambah
-            </button>
+            
+            <div class="product-actions">
+              <div class="qty-selector">
+                <button class="qty-btn dec-btn" data-id="${product.id}" aria-label="Kurangi jumlah">-</button>
+                <div class="qty-val" id="qty-${product.id}">${initialQty}</div>
+                <span class="qty-unit-label" id="unit-label-${product.id}">${activeUnit}</span>
+                <button class="qty-btn inc-btn" data-id="${product.id}" aria-label="Tambah jumlah">+</button>
+              </div>
+              <button class="btn btn-primary add-cart-btn" data-id="${product.id}">
+                <i class="fa-solid fa-cart-plus"></i> Tambah
+              </button>
+            </div>
           </div>
         </div>
       `;
@@ -264,37 +306,80 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Card interaction handlers
   const addCardEventListeners = () => {
-    // Quantity Increment
+    // 1. Kg / Gram Toggle Buttons
+    document.querySelectorAll(".unit-toggle-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        const id = e.target.dataset.id;
+        const unit = e.target.dataset.unit;
+        
+        // Update state
+        activeCardUnits[id] = unit;
+        
+        // Update UI styles of sibling buttons
+        const parent = e.target.closest(".unit-toggle-container");
+        parent.querySelectorAll(".unit-toggle-btn").forEach(b => b.classList.remove("active"));
+        e.target.classList.add("active");
+        
+        // Update unit text label and reset values
+        const labelEl = document.getElementById(`unit-label-${id}`);
+        const qtyEl = document.getElementById(`qty-${id}`);
+        
+        if (unit === "kg") {
+          labelEl.textContent = "kg";
+          qtyEl.textContent = "1";
+        } else {
+          labelEl.textContent = "g";
+          qtyEl.textContent = "100"; // min Grams
+        }
+      });
+    });
+
+    // 2. Quantity Increment
     document.querySelectorAll(".inc-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
         const id = e.target.dataset.id;
         const qtyEl = document.getElementById(`qty-${id}`);
         let currentQty = parseInt(qtyEl.textContent);
-        qtyEl.textContent = currentQty + 1;
+        const unit = activeCardUnits[id] || "kg";
+        
+        if (unit === "kg") {
+          qtyEl.textContent = currentQty + 1;
+        } else {
+          qtyEl.textContent = currentQty + 100; // Step of 100g
+        }
       });
     });
 
-    // Quantity Decrement
+    // 3. Quantity Decrement
     document.querySelectorAll(".dec-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
         const id = e.target.dataset.id;
         const qtyEl = document.getElementById(`qty-${id}`);
         let currentQty = parseInt(qtyEl.textContent);
-        if (currentQty > 1) {
-          qtyEl.textContent = currentQty - 1;
+        const unit = activeCardUnits[id] || "kg";
+        
+        if (unit === "kg") {
+          if (currentQty > 1) {
+            qtyEl.textContent = currentQty - 1;
+          }
+        } else {
+          if (currentQty > 100) { // Min limit 100g
+            qtyEl.textContent = currentQty - 100;
+          }
         }
       });
     });
 
-    // Add To Cart
+    // 4. Add To Cart
     document.querySelectorAll(".add-cart-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
         const btnEl = e.currentTarget;
         const id = btnEl.dataset.id;
         const qtyEl = document.getElementById(`qty-${id}`);
         const qty = parseInt(qtyEl.textContent);
+        const unit = activeCardUnits[id] || "kg";
         
-        addToCart(id, qty);
+        addToCart(id, qty, unit);
         
         // Visual Feedback
         const originalHTML = btnEl.innerHTML;
@@ -325,21 +410,25 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // --- Shopping Cart Logic ---
-  const addToCart = (productId, quantity) => {
+  
+  const addToCart = (productId, quantity, unit) => {
     const product = products.find(p => p.id === productId);
     if (!product) return;
 
-    const existingItem = cart.find(item => item.id === productId);
+    // Separate identical items by unit size (e.g. cabai-merah-kg is distinct from cabai-merah-g)
+    const cartItemId = `${productId}-${unit}`;
+    const existingItem = cart.find(item => item.cartItemId === cartItemId);
 
     if (existingItem) {
       existingItem.quantity += quantity;
     } else {
       cart.push({
+        cartItemId: cartItemId,
         id: product.id,
         name: product.name,
         icon: product.icon,
-        unit: product.unit,
-        price: product.priceToday,
+        unit: unit,
+        price: product.priceToday, // baseline price per kg
         quantity: quantity
       });
     }
@@ -347,27 +436,32 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCartUI();
   };
 
-  const changeCartQuantity = (productId, delta) => {
-    const item = cart.find(i => i.id === productId);
+  const changeCartQuantity = (cartItemId, delta) => {
+    const item = cart.find(i => i.cartItemId === cartItemId);
     if (!item) return;
 
-    item.quantity += delta;
+    // Gram steps by 100g, Kilogram steps by 1
+    const qtyStep = item.unit === "g" ? delta * 100 : delta;
+    item.quantity += qtyStep;
     
-    if (item.quantity <= 0) {
-      removeFromCart(productId);
+    // Check boundaries for removal
+    if (item.unit === "kg" && item.quantity <= 0) {
+      removeFromCart(cartItemId);
+    } else if (item.unit === "g" && item.quantity < 100) {
+      removeFromCart(cartItemId);
     } else {
       updateCartUI();
     }
   };
 
-  const removeFromCart = (productId) => {
-    cart = cart.filter(item => item.id !== productId);
+  const removeFromCart = (cartItemId) => {
+    cart = cart.filter(item => item.cartItemId !== cartItemId);
     updateCartUI();
   };
 
   const updateCartUI = () => {
-    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-    cartCountBadge.textContent = totalItems;
+    // Total lines in cart (distinct item types)
+    cartCountBadge.textContent = cart.length;
 
     // Pulse animation
     cartCountBadge.classList.remove("pulse");
@@ -384,7 +478,14 @@ document.addEventListener("DOMContentLoaded", () => {
       cartFooterForm.classList.add("visible");
 
       cart.forEach(item => {
-        const itemSubtotal = item.price * item.quantity;
+        // Compute price proportionally (grams divided by 1000)
+        const itemSubtotal = item.unit === "kg"
+          ? item.price * item.quantity
+          : (item.price / 1000) * item.quantity;
+
+        const displayUnit = item.unit === "kg" ? "kg" : "Gram";
+        const priceLabel = `${formatIDR(item.price)} / kg`;
+
         const cartItemEl = document.createElement("div");
         cartItemEl.className = "cart-item";
         cartItemEl.innerHTML = `
@@ -392,17 +493,17 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="cart-item-details">
             <h5>${item.name}</h5>
             <div class="cart-item-meta">
-              <span class="cart-item-price">${formatIDR(item.price)} / ${item.unit}</span>
+              <span class="cart-item-price">${priceLabel}</span>
               <div class="cart-item-qty-actions">
-                <button class="cart-qty-btn dec-cart-btn" data-id="${item.id}">-</button>
-                <span class="cart-qty-val">${item.quantity}</span>
-                <button class="cart-qty-btn inc-cart-btn" data-id="${item.id}">+</button>
+                <button class="qty-btn dec-cart-btn" data-id="${item.cartItemId}">-</button>
+                <span class="cart-qty-val">${item.quantity} ${item.unit}</span>
+                <button class="qty-btn inc-cart-btn" data-id="${item.cartItemId}">+</button>
               </div>
             </div>
           </div>
           <div class="cart-item-right">
             <span class="cart-item-total">${formatIDR(itemSubtotal)}</span>
-            <button class="cart-item-remove" data-id="${item.id}">
+            <button class="cart-item-remove" data-id="${item.cartItemId}">
               <i class="fa-solid fa-trash-can"></i> Hapus
             </button>
           </div>
@@ -413,7 +514,14 @@ document.addEventListener("DOMContentLoaded", () => {
       addCartDrawerEventListeners();
     }
 
-    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    // Recalculate subtotal
+    const subtotal = cart.reduce((sum, item) => {
+      const itemPrice = item.unit === "kg"
+        ? item.price * item.quantity
+        : (item.price / 1000) * item.quantity;
+      return sum + itemPrice;
+    }, 0);
+    
     cartSubtotalEl.textContent = formatIDR(subtotal);
     cartTotalEl.textContent = formatIDR(subtotal);
   };
@@ -462,21 +570,34 @@ document.addEventListener("DOMContentLoaded", () => {
     const customerAddress = document.getElementById("customer-address").value;
     const customerNotes = document.getElementById("customer-notes").value;
     
-    // Store phone number for WhatsApp redirection
-    const storePhoneNumber = "6281234567890"; 
+    // Updated Business Phone Number
+    const storePhoneNumber = "6282297643263"; 
     
     let message = `*Halo Dapur Petisah (Pasar Petisah Medan)* 👋\n`;
     message += `Saya ingin memesan bahan masakan segar berikut:\n\n`;
     message += `*Daftar Belanja:*\n`;
     
     cart.forEach((item, index) => {
-      const itemSubtotal = item.price * item.quantity;
-      message += `${index + 1}. ${item.icon} *${item.name}* (${item.unit})\n`;
-      message += `   Jumlah: *${item.quantity}x* (${formatIDR(item.price)})\n`;
+      const itemSubtotal = item.unit === "kg"
+        ? item.price * item.quantity
+        : (item.price / 1000) * item.quantity;
+      
+      const displayAmount = item.unit === "kg"
+        ? `${item.quantity} kg`
+        : `${item.quantity} Gram`;
+
+      message += `${index + 1}. ${item.icon} *${item.name}*\n`;
+      message += `   Jumlah: *${displayAmount}* (${formatIDR(item.price)} / kg)\n`;
       message += `   Subtotal: *${formatIDR(itemSubtotal)}*\n\n`;
     });
     
-    const grandTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const grandTotal = cart.reduce((sum, item) => {
+      const itemPrice = item.unit === "kg"
+        ? item.price * item.quantity
+        : (item.price / 1000) * item.quantity;
+      return sum + itemPrice;
+    }, 0);
+    
     message += `----------------------------------\n`;
     message += `*Total Bayar:* *${formatIDR(grandTotal)}*\n`;
     message += `_(Gratis Ongkir & Diantar Hari yang Sama)_\n\n`;
