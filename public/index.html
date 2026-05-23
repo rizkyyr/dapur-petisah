@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dapur Petisah menyediakan bahan masakan segar langsung dari Pasar Petisah Medan. Supplier resmi restoran terkenal selama lebih dari 35 tahun. Layanan antar gratis ke rumah di hari yang sama!">
+  <meta name="keywords" content="sayur online medan, bahan masakan medan, pasar petisah, cabai segar medan, teri medan, bawang petisah, supplier restoran medan">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dapur Petisah - Bahan Masakan Segar & Teri Medan">
+  <meta property="og:description" content="Supplier bahan masakan segar Pasar Petisah sejak 35 tahun lalu. Gratis ongkir hari yang sama!">
+  <meta property="og:image" content="hero.png">
+
+  <title>Dapur Petisah - Bahan Masakan Segar Medan | Free Delivery</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-content">
+      <span><i class="fa-solid fa-truck-fast"></i> Diantar Gratis Sampai Rumah & Hari Yang Sama (Tanpa Biaya Tambahan)</span>
+      <span class="announcement-badge">Pasar Petisah Medan</span>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="main-header">
+    <div class="container header-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">🌶️</span>
+        <div class="logo-text">
+          <h1>Dapur Petisah</h1>
+          <p>Bahan Masak & Teri Medan Premium</p>
+        </div>
+      </a>
+      
+      <nav class="nav-menu">
+        <a href="#tentang" class="nav-link">Tentang Kami</a>
+        <a href="#katalog" class="nav-link">Katalog Harga</a>
+        <a href="#layanan" class="nav-link">Layanan</a>
+        <a href="#kontak" class="nav-link">Hubungi Kami</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="cart-toggle-btn" class="cart-btn" aria-label="Buka Keranjang">
+          <i class="fa-solid fa-shopping-basket"></i>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <a href="admin.html" class="admin-toggle-btn" title="Buka Backoffice Admin" id="admin-panel-toggle">
+          <i class="fa-solid fa-user-gear"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" style="background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('hero.png');">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-tag"><i class="fa-solid fa-award"></i> Berpengalaman Lebih Dari 35 Tahun</span>
+        <h2 class="hero-title">Bumbu Dapur Segar & Teri Medan Berkualitas Tinggi</h2>
+        <p class="hero-subtitle">Langsung dari Pasar Petisah Medan ke dapur Anda. Supplier resmi restoran-restoran terkenal di Kota Medan. Belanja hari ini, kami antar hari ini gratis!</p>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn btn-primary btn-lg">Lihat Harga Hari Ini <i class="fa-solid fa-arrow-down"></i></a>
+          <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-outline btn-lg"><i class="fa-brands fa-whatsapp"></i> Chat WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USP Features Section -->
+  <section class="usp-section" id="layanan">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">Keunggulan Kami</span>
+        <h3 class="section-title">Mengapa Memilih Dapur Petisah?</h3>
+        <p class="section-desc">Komitmen pelayanan terbaik untuk kebutuhan masak harian rumah tangga dan bisnis kuliner Anda.</p>
+      </div>
+      
+      <div class="usp-grid">
+        <!-- Card 1 -->
+        <div class="usp-card">
+          <div class="usp-icon-wrapper">
+            <i class="fa-solid fa-house-chimney-user"></i>
+          </div>
+          <h4>Diantar ke Rumah</h4>
+          <p>Bahan masakan diantar langsung sampai ke depan pintu rumah Anda tanpa repot bermacet-macetan ke pasar.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="usp-card">
+          <div class="usp-icon-wrapper">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+          </div>
+          <h4>Free & Same-Day</h4>
+          <p>Tanpa biaya tambahan! Pesanan masuk sebelum jam 13.00 WIB akan diantar langsung di hari yang sama.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="usp-card">
+          <div class="usp-icon-wrapper">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <h4>Eksis 35+ Tahun</h4>
+          <p>Telah melayani ribuan pelanggan setia di Pasar Petisah Medan sejak lebih dari 35 tahun silam secara konsisten.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="usp-card">
+          <div class="usp-icon-wrapper">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <h4>Supplier Restoran</h4>
+          <p>Dipercaya sebagai supplier utama bahan dapur segar oleh berbagai restoran dan rumah makan ternama di Medan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <section class="catalog-section" id="katalog">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">Katalog Bahan Masak</span>
+          <h3 class="section-title">Daftar Harga Bahan Masak Hari Ini</h3>
+          <p class="section-desc">Harga transparan yang diperbarui setiap hari. Bandingkan fluktuasi harga hari ini dengan kemarin.</p>
+        </div>
+        <div class="catalog-controls">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="search-input" placeholder="Cari cabai, bawang, teri...">
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-category="all">Semua Bahan</button>
+        <button class="filter-tab" data-category="cabai">Cabai</button>
+        <button class="filter-tab" data-category="bawang">Bawang-Bawangan</button>
+        <button class="filter-tab" data-category="ikan">Teri & Ikan Asin</button>
+        <button class="filter-tab" data-category="bumbu">Bumbu & Lainnya</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="products-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About and Trust Section -->
+  <section class="about-section" id="tentang">
+    <div class="container about-container">
+      <div class="about-image-wrapper">
+        <div class="about-badge-exp">
+          <span class="number">35+</span>
+          <span class="text">Tahun Melayani</span>
+        </div>
+        <div class="about-floating-card">
+          <i class="fa-solid fa-quote-left"></i>
+          <p>"Teri Medan-nya putih bersih, garing, dan tidak terlalu asin. Bawang merahnya juga wangi khas Samosir."</p>
+          <span class="author">- Rumah Makan Khas Medan</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-tag">Kisah Dapur Petisah</span>
+        <h3 class="section-title">Dari Pasar Petisah, Menjaga Kualitas Rasa Medan</h3>
+        <p>Berawal dari lapak kecil di **Pasar Petisah Medan** lebih dari tiga dekade lalu, kami mendedikasikan diri untuk menyediakan rempah-rempah, cabai segar, bawang, gula merah berkualitas, serta produk khas Medan seperti Teri Medan Super dan Teri Belah.</p>
+        <p>Kini kami hadir lebih dekat secara online untuk mempermudah ibu rumah tangga serta pengusaha kuliner mendapatkan suplai berkualitas premium dengan harga pasar yang jujur, tanpa harus keluar rumah.</p>
+        
+        <div class="stats-row">
+          <div class="stat-item">
+            <h5>35+ Tahun</h5>
+            <p>Pengalaman Pasar</p>
+          </div>
+          <div class="stat-item">
+            <h5>100%</h5>
+            <p>Segar & Pilihan</p>
+          </div>
+          <div class="stat-item">
+            <h5>Free</h5>
+            <p>Ongkos Kirim</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Delivery Map Section -->
+  <section class="contact-section" id="kontak">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Hubungi Kami</span>
+          <h3 class="section-title">Punya Pertanyaan atau Ingin Berlangganan Restoran?</h3>
+          <p>Jika Anda memiliki kebutuhan khusus dalam jumlah besar (B2B / Grosir) untuk restoran atau katering Anda di Medan, silakan hubungi kontak kami. Kami menawarkan harga khusus dengan kontrak suplai terjamin.</p>
+          
+          <div class="contact-details">
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fa-brands fa-whatsapp"></i></div>
+              <div>
+                <h6>WhatsApp Toko (Pemesanan Cepat)</h6>
+                <p><a href="https://wa.me/6281234567890" target="_blank">+62 812-3456-7890</a></p>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h6>Lapak Utama Kami</h6>
+                <p>Pasar Petisah Tahap I, Lantai Basement No. 45, Petisah Tengah, Medan Petisah, Kota Medan, Sumatera Utara 20112</p>
+              </div>
+            </div>
+            <div class="contact-detail-item">
+              <div class="contact-detail-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h6>Jam Operasional Pengiriman</h6>
+                <p>Setiap Hari: 06.00 WIB - 17.00 WIB<br><small>*Pemesanan setelah jam 13.00 akan diantar keesokan pagi</small></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-map-card">
+          <h4>Lokasi Pasar Petisah Medan</h4>
+          <p class="map-subtitle">Kunjungi lapak kami secara langsung untuk melihat kesegaran bahan masakan kami.</p>
+          <div class="map-placeholder">
+            <i class="fa-solid fa-map-location-dot map-icon-big"></i>
+            <h5>Pasar Petisah Medan</h5>
+            <p>Jalan Orion, Petisah Tengah, Kec. Medan Petisah, Kota Medan</p>
+            <a href="https://maps.google.com/?q=Pasar+Petisah+Medan" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-directions"></i> Petunjuk Arah Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Dapur Petisah. Seluruh Hak Cipta Dilindungi. Layanan belanja bahan masakan online terbaik di Medan.</p>
+      <div class="footer-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#katalog">Katalog Harga</a>
+        <a href="#kontak">Hubungi Kami</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer (Right Sidebar) -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h4><i class="fa-solid fa-shopping-basket"></i> Keranjang Belanja</h4>
+      <button class="close-cart-btn" id="close-cart-btn" aria-label="Tutup Keranjang">&times;</button>
+    </div>
+    
+    <div class="cart-drawer-content">
+      <!-- Cart Items -->
+      <div class="cart-items" id="cart-items-container">
+        <!-- Rendered by JS -->
+      </div>
+      
+      <!-- Cart Empty State -->
+      <div class="cart-empty" id="cart-empty-state">
+        <i class="fa-solid fa-cart-flatbed-suitcase empty-icon"></i>
+        <p>Keranjang belanja Anda masih kosong</p>
+        <a href="#katalog" class="btn btn-primary btn-sm close-cart-link">Pilih Bahan Masakan</a>
+      </div>
+      
+      <!-- Cart Footer / Checkout Form (visible only when cart has items) -->
+      <div class="cart-drawer-footer" id="cart-footer-form">
+        <div class="cart-totals">
+          <div class="total-row">
+            <span>Subtotal Belanja</span>
+            <span id="cart-subtotal">Rp 0</span>
+          </div>
+          <div class="total-row delivery-row">
+            <span>Biaya Pengiriman</span>
+            <span class="free-badge">GRATIS</span>
+          </div>
+          <div class="total-row grand-total-row">
+            <span>Total Bayar</span>
+            <span id="cart-total">Rp 0</span>
+          </div>
+        </div>
+        
+        <form class="checkout-form" id="checkout-form">
+          <h5>Detail Pengiriman</h5>
+          <div class="form-group">
+            <label for="customer-name">Nama Penerima *</label>
+            <input type="text" id="customer-name" required placeholder="Contoh: Ibu Ani / Resto Kenanga">
+          </div>
+          <div class="form-group">
+            <label for="customer-address">Alamat Pengiriman Lengkap *</label>
+            <textarea id="customer-address" required placeholder="Contoh: Jl. S. Parman No. 12, Medan (Dekat Cambridge Mall)"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="customer-notes">Catatan Tambahan (Opsional)</label>
+            <input type="text" id="customer-notes" placeholder="Contoh: Cabai rawit dibungkus terpisah, antar sebelum jam 11 siang">
+          </div>
+          
+          <button type="submit" class="btn btn-success btn-block btn-lg btn-whatsapp-submit">
+            <i class="fa-brands fa-whatsapp"></i> Beli & Kirim ke WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>

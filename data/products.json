@@ -1,0 +1,102 @@
+[
+  {
+    "id": "cabai-merah",
+    "name": "Cabai Merah Keriting",
+    "category": "cabai",
+    "description": "Cabai merah keriting segar pilihan, langsung dari petani Karo. Pedas mantap dan warna merah menyala.",
+    "unit": "1 kg",
+    "icon": "🌶️",
+    "priceYesterday": 42000,
+    "priceToday": 50000
+  },
+  {
+    "id": "cabai-rawit",
+    "name": "Cabai Rawit Setan",
+    "category": "cabai",
+    "description": "Cabai rawit setan tingkat kepedasan maksimal. Sangat cocok untuk sambal dan masakan pedas Medan.",
+    "unit": "1 kg",
+    "icon": "🔥",
+    "priceYesterday": 65000,
+    "priceToday": 62000
+  },
+  {
+    "id": "cabai-hijau",
+    "name": "Cabai Hijau Besar",
+    "category": "cabai",
+    "description": "Cabai hijau besar segar, tidak terlalu pedas. Ideal untuk tumisan, sambal ijo khas Minang/Medan.",
+    "unit": "1 kg",
+    "icon": "🌱",
+    "priceYesterday": 32000,
+    "priceToday": 32000
+  },
+  {
+    "id": "tomat",
+    "name": "Tomat Berastagi",
+    "category": "sayur",
+    "description": "Tomat Berastagi super merah, tebal, dan berair. Kaya vitamin, segar tahan lama.",
+    "unit": "1 kg",
+    "icon": "🍅",
+    "priceYesterday": 16000,
+    "priceToday": 14000
+  },
+  {
+    "id": "bawang-putih",
+    "name": "Bawang Putih Kating",
+    "category": "bawang",
+    "description": "Bawang putih jenis kating pilihan dengan siung besar, aroma sangat harum dan padat.",
+    "unit": "1 kg",
+    "icon": "🧄",
+    "priceYesterday": 38000,
+    "priceToday": 38000
+  },
+  {
+    "id": "bawang-merah",
+    "name": "Bawang Merah Samosir",
+    "category": "bawang",
+    "description": "Bawang merah asli Samosir, wangi khas dan kandungan air rendah, sangat sedap untuk bumbu.",
+    "unit": "1 kg",
+    "icon": "🧅",
+    "priceYesterday": 45000,
+    "priceToday": 40000
+  },
+  {
+    "id": "gula-merah",
+    "name": "Gula Merah Asli",
+    "category": "bumbu",
+    "description": "Gula merah / gula jawa murni tanpa campuran bahan pengawet. Manis alami dan legit.",
+    "unit": "1 kg",
+    "icon": "🍯",
+    "priceYesterday": 22000,
+    "priceToday": 24000
+  },
+  {
+    "id": "teri-medan",
+    "name": "Teri Khas Medan (Super)",
+    "category": "ikan",
+    "description": "Teri nasi khas Medan kualitas ekspor. Putih bersih, garing, rasa asin sedang, sangat gurih.",
+    "unit": "1 kg",
+    "icon": "🐟",
+    "priceYesterday": 140000,
+    "priceToday": 135000
+  },
+  {
+    "id": "teri-belah",
+    "name": "Teri Belah Premium",
+    "category": "ikan",
+    "description": "Teri jengki belah kualitas premium, sudah dibersihkan dari kepala dan kotoran. Siap goreng.",
+    "unit": "1 kg",
+    "icon": "🍤",
+    "priceYesterday": 85000,
+    "priceToday": 88000
+  },
+  {
+    "id": "ikan-asin",
+    "name": "Ikan Asin Gembung",
+    "category": "ikan",
+    "description": "Ikan asin gembung jemur matahari asli, dikeringkan secara higienis, asin pas, berdaging tebal.",
+    "unit": "1 kg",
+    "icon": "🎏",
+    "priceYesterday": 55000,
+    "priceToday": 55000
+  }
+]

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backoffice CMS - Dapur Petisah Medan</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-light: #ecfdf5;
+      --dark: #0f172a;
+      --dark-light: #1e293b;
+      --light: #f8fafc;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --success: #10b981;
+      
+      --font-heading: 'Outfit', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #f1f5f9;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 1. Login View */
+    .login-container {
+      margin: auto;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-card {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      padding: 40px 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .login-logo {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .login-card h2 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .login-error {
+      color: var(--danger);
+      background-color: #fee2e2;
+      border: 1px solid rgba(239,68,68,0.2);
+      padding: 10px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    /* 2. Admin Dashboard View */
+    .dashboard-container {
+      display: none; /* Toggle via JS */
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    /* Header */
+    .dash-header {
+      background-color: var(--dark);
+      color: white;
+      padding: 16px 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .dash-header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dash-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dash-logo h1 {
+      color: white;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .dash-logo span {
+      background-color: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .dash-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    .btn-outline-white {
+      background-color: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    .btn-outline-white:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: white;
+    }
+
+    .btn-logout {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-logout:hover {
+      background-color: #dc2626;
+    }
+
+    /* Main Content */
+    .dash-main {
+      padding: 40px 0;
+      flex-grow: 1;
+    }
+
+    .dash-welcome {
+      margin-bottom: 30px;
+    }
+
+    .dash-welcome h2 {
+      font-size: 1.75rem;
+    }
+
+    .dash-welcome p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Summary Bar */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .summary-card {
+      background-color: white;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .summary-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .summary-icon.blue { background-color: #eff6ff; color: #3b82f6; }
+    .summary-icon.red { background-color: #fee2e2; color: #ef4444; }
+    .summary-icon.green { background-color: #ecfdf5; color: #10b981; }
+    
+    .summary-info h4 {
+      font-size: 1.5rem;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .summary-info p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Products Editor Section */
+    .editor-section {
+      background-color: white;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      padding: 32px;
+      margin-bottom: 100px; /* Space for sticky save bar */
+    }
+
+    .editor-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    /* Products Edit List */
+    .products-edit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .product-edit-row {
+      display: grid;
+      grid-template-columns: 150px 1.2fr 3fr;
+      gap: 16px;
+      align-items: center;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--light);
+      transition: var(--transition);
+    }
+
+    .product-edit-row:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.05);
+    }
+
+    .prod-icon-input {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-meta-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .row-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    /* Floating Save Bar */
+    .save-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: white;
+      border-top: 2px solid var(--border);
+      padding: 16px 0;
+      box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.05);
+      z-index: 100;
+    }
+
+    .save-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .save-status-text {
+      font-size: 0.95rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-status-text.success {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .btn-save {
+      width: auto;
+      padding: 12px 36px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .product-edit-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .product-edit-row {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      .editor-section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LOGIN INTERFACE -->
+  <div class="login-container" id="login-container">
+    <div class="login-card">
+      <div class="login-logo">🔑</div>
+      <h2>Backoffice Login</h2>
+      <p>Masukkan kata sandi admin untuk mengelola katalog bahan masakan Dapur Petisah.</p>
+      
+      <div class="login-error" id="login-error"></div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="admin-password">Kata Sandi Admin</label>
+          <input type="password" id="admin-password" class="form-input" required placeholder="Masukkan kata sandi">
+        </div>
+        <button type="submit" class="btn btn-primary">Masuk ke Dashboard <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. DASHBOARD CMS INTERFACE -->
+  <div class="dashboard-container" id="dashboard-container">
+    
+    <!-- Dash Header -->
+    <header class="dash-header">
+      <div class="container dash-header-content">
+        <div class="dash-logo">
+          <span class="dash-logo-icon">🌶️</span>
+          <h1>Dapur Petisah - Backoffice CMS</h1>
+          <span>ADMIN</span>
+        </div>
+        <div class="dash-actions">
+          <a href="index.html" class="btn btn-outline-white btn-sm" target="_blank"><i class="fa-solid fa-house"></i> Lihat Website</a>
+          <button id="logout-btn" class="btn btn-logout btn-sm"><i class="fa-solid fa-power-off"></i> Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="dash-main">
+      <div class="container">
+        
+        <div class="dash-welcome">
+          <h2>Selamat Datang, Admin Dapur Petisah</h2>
+          <p>Kelola daftar bahan masakan, perbarui harga harian, dan sesuaikan data persediaan dengan mudah.</p>
+        </div>
+
+        <!-- Stats row -->
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-icon blue"><i class="fa-solid fa-box-open"></i></div>
+            <div class="summary-info">
+              <h4 id="stat-total-items">10</h4>
+              <p>Total Produk</p>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-icon red"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <div class="summary-info">
+              <h4 id="stat-price-up">0</h4>
+              <p>Harga Naik</p>
+            </div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-icon green"><i class="fa-solid fa-arrow-trend-down"></i></div>
+            <div class="summary-info">
+              <h4 id="stat-price-down">0</h4>
+              <p>Harga Turun</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Editor Section -->
+        <div class="editor-section">
+          <div class="editor-title-row">
+            <div>
+              <h3>Kelola Database Bahan Pangan</h3>
+              <p style="font-size: 0.85rem; color: var(--muted);">Ubah teks deskripsi atau perbarui angka harga harian.</p>
+            </div>
+            <button type="button" class="btn-add-product" id="add-product-btn">
+              <i class="fa-solid fa-plus-circle"></i> Tambah Produk Baru
+            </button>
+          </div>
+
+          <!-- Product Editing List Form -->
+          <form id="products-editor-form">
+            <div class="products-edit-list" id="products-edit-list">
+              <!-- Rendered by JS -->
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Floating Sticky Save Bar -->
+    <div class="save-bar">
+      <div class="container save-bar-content">
+        <div class="save-status-text" id="save-status-text">
+          <i class="fa-solid fa-info-circle"></i> Perubahan belum disimpan ke server.
+        </div>
+        <button type="button" id="save-all-btn" class="btn btn-primary btn-save">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Semua Perubahan
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

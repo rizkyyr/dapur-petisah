@@ -1,0 +1,21 @@
+{
+  "name": "dapur-petisah",
+  "version": "1.0.0",
+  "description": "Website Toko Kelontong & Sembako Dapur Petisah - Order via WhatsApp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "grocery",
+    "pasar-petisah",
+    "whatsapp-order",
+    "medan"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}
